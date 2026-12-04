@@ -295,7 +295,71 @@
   .seg-chip.tarde { color: var(--c-loss); background: rgba(182, 85, 47, .14); border: 1.5px dashed var(--c-loss); }
   .seg-chip.falta { color: #fff; background: var(--c-loss); }
   .seg-chip.en_plazo { color: var(--ink-faint); background: var(--surface-2); }
+
+  /* ---- Resumen: KPIs, semáforo, para atender, embudo del periodo ---- */
+  :root { --sem-verde: #137a38; --sem-naranja: #b45309; --sem-rojo: #b42318; }
+  .stats-row.cinco { grid-template-columns: repeat(5, 1fr); }
+  .stat-card.plain .stat-sub .sub-line { flex-basis: 100%; font-size: 12.5px; line-height: 1.4; }
+  .semaforo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 10px; }
+  .sem-card { position: relative; display: flex; flex-direction: column; padding: 26px 20px 18px; border: 1px solid var(--border-soft); border-radius: 20px; background: var(--surface); overflow: hidden; box-shadow: 0 10px 24px -14px rgba(20, 28, 40, .28); }
+  .sem-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--sem-color, var(--border)); }
+  .sem-card.verde { --sem-color: var(--sem-verde); --sem-tint: rgba(19,122,56,.12); --sem-ink: #0f6a31; }
+  .sem-card.naranja { --sem-color: #d98e0b; --sem-tint: rgba(217,142,11,.16); --sem-ink: #8a5a00; }
+  .sem-card.rojo { --sem-color: #d93a3a; --sem-tint: rgba(217,58,58,.12); --sem-ink: #b42318; }
+  .sem-card.gris { --sem-color: #9aa1ab; --sem-tint: var(--surface-2); --sem-ink: var(--ink-soft); }
+  .sem-top { display: flex; align-items: center; gap: 14px; }
+  .sem-ico { width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--sem-color); color: #fff; box-shadow: 0 0 0 8px var(--sem-tint); margin: 4px 6px 4px 4px; }
+  .sem-ico svg { width: 26px; height: 26px; }
+  .sem-estado { min-width: 0; }
+  .sem-etiqueta { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sem-ink); }
+  .sem-palabra { display: block; font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .sem-nombre { margin-top: 18px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+  .sem-valor { font-family: var(--display); font-size: 36px; font-weight: 700; line-height: 1.1; color: var(--ink); margin-top: 2px; letter-spacing: -.01em; }
+  .sem-valor small { font-size: 15px; font-weight: 500; color: var(--ink-soft); margin-left: 6px; letter-spacing: 0; }
+  .sem-bars { display: flex; align-items: flex-end; gap: 9px; height: 74px; margin: 16px 2px 0; padding-bottom: 6px; border-bottom: 2px solid var(--border-soft); }
+  .sem-bars i { flex: 1; border-radius: 6px; background: var(--border-soft); }
+  .sem-bars i.on { background: var(--sem-color); }
+  .sem-detalle { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .sem-regla { flex: 1; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--ink-faint); }
+  .sem-link { align-self: flex-start; margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: none; border-radius: 999px; background: var(--sem-tint); color: var(--sem-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .sem-link:hover { filter: brightness(.96); }
+  .sem-card.gris .sem-link { background: var(--surface-2); }
+  .resumen-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .resumen-grid > .panel { margin-bottom: 0; }
+  .resumen-grid { margin-bottom: 16px; }
+  .atender-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .atender-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 13px 14px; border: none; border-radius: var(--radius-md); background: var(--surface-2); cursor: pointer; font: inherit; color: inherit; }
+  .atender-item:hover { background: var(--surface-hover); }
+  .atender-ico { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: var(--sem-color); background: var(--sem-tint); }
+  .atender-item.rojo { --sem-color: var(--sem-rojo); --sem-tint: rgba(180,35,24,.12); }
+  .atender-item.naranja { --sem-color: var(--sem-naranja); --sem-tint: rgba(180,83,9,.14); }
+  .atender-item.verde { --sem-color: var(--sem-verde); --sem-tint: rgba(19,122,56,.12); }
+  .atender-item.gris { --sem-color: var(--ink-faint); --sem-tint: var(--border-soft); }
+  .atender-txt { flex: 1; min-width: 0; }
+  .atender-tit { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .atender-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin-top: 2px; }
+  .atender-chev { color: var(--ink-faint); font-size: 20px; flex-shrink: 0; }
+  .embudo-periodo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .embudo-periodo-head .ver-detalle { background: none; border: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap; padding: 4px 0; }
+  .embudo-periodo-head .ver-detalle:hover { color: var(--ink); text-decoration: underline; }
+  .info-tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border: 1px solid var(--ink-faint); border-radius: 50%; font-size: 10px; font-weight: 700; color: var(--ink-faint); cursor: help; vertical-align: middle; }
+  .fun-fila { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 12px 0; }
+  .fun-nom { font-size: 14px; color: var(--ink-soft); }
+  .fun-barra { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .fun-barra .fun-fill { height: 40px; border-radius: 8px; background: var(--ink); flex-shrink: 0; min-width: 6px; }
+  .fun-fila.ganado .fun-fill { background: var(--sem-verde); }
+  .fun-fila.leads .fun-fill { background: var(--ink); }
+  .fun-n { font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--ink); }
+  .fun-pct { font-size: 13px; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+  .fun-pct b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 1000px) { .semaforo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .stats-row.cinco { grid-template-columns: repeat(2, 1fr); } .resumen-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .semaforo-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .stats-row.cinco > .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; } .fun-fila { grid-template-columns: 74px minmax(0, 1fr) auto; gap: 8px; } }
+
   /* ---- Seguimiento en la primera semana ---- */
+  #semanaPanel .panel-head { flex-wrap: wrap; }
+  #semanaPanel .panel-title { flex: 1 1 300px; }
   .semana-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: 24px 32px; margin: 6px 0 22px; }
   .semana-grid h3 { font-family: var(--display); font-size: 13px; color: var(--ink); font-weight: 600; margin: 0 0 10px; }
   .sem-bar { display: grid; grid-template-columns: 130px 1fr 44px; align-items: center; gap: 12px; padding: 5px 0; font-size: 13.5px; color: var(--ink-soft); }
@@ -510,14 +574,53 @@
 
   <div class="resultsRow" id="resultsRow" style="display:none;">
     <div class="tabs" role="tablist" aria-label="Secciones del reporte" id="tabsBar">
-      <button type="button" class="tab" role="tab" id="tabBtn-leads" aria-controls="tab-leads" aria-selected="true" data-tab="leads">Leads recibidos</button>
+      <button type="button" class="tab" role="tab" id="tabBtn-resumen" aria-controls="tab-resumen" aria-selected="true" data-tab="resumen">Resumen</button>
+      <button type="button" class="tab" role="tab" id="tabBtn-leads" aria-controls="tab-leads" aria-selected="false" tabindex="-1" data-tab="leads">Leads recibidos</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ejecucion" aria-controls="tab-ejecucion" aria-selected="false" tabindex="-1" data-tab="ejecucion">Ejecución comercial</button>
       <button type="button" class="tab" role="tab" id="tabBtn-oportunidades" aria-controls="tab-oportunidades" aria-selected="false" tabindex="-1" data-tab="oportunidades">Oportunidades</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ventas" aria-controls="tab-ventas" aria-selected="false" tabindex="-1" data-tab="ventas">Ventas</button>
       <button type="button" class="tab" role="tab" id="tabBtn-tendencias" aria-controls="tab-tendencias" aria-selected="false" tabindex="-1" data-tab="tendencias">Comparativos</button>
       <button type="button" class="tab" role="tab" id="tabBtn-ia" aria-controls="tab-ia" aria-selected="false" tabindex="-1" data-tab="ia">Asignación y atención de leads con IA</button>
     </div>
-    <section class="tabpanel" role="tabpanel" id="tab-leads" aria-labelledby="tabBtn-leads">
+    <section class="tabpanel" role="tabpanel" id="tab-resumen" aria-labelledby="tabBtn-resumen">
+    <div class="panel" id="semaforoPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconSemaforo"></div>
+        <div class="panel-title"><h2>Semáforo comercial</h2><p class="panel-sub">Qué tan cerca está el periodo de la meta de cada indicador</p></div>
+      </div>
+      <p class="help">Cada semáforo toma su cifra del tablero correspondiente de las otras pestañas. Leads recibidos: leads de campañas contra la meta mensual por embudo (suma de las metas de la tabla de Leads recibidos). Verde: 90% de la meta o más; naranja: de 70% a menos de 90%; rojo: menos de 70%. Tiempos de respuesta: promedio en horario laboral de los leads entrantes; verde hasta 15 min, naranja de 16 a 30 min, rojo 31 min o más. Leads atendidos en los primeros 5 minutos: porcentaje de los leads entrantes cuya primera atención llegó dentro de los primeros 5 minutos hábiles (el mismo "En 5 min" de Tiempos de respuesta); verde 90% o más, naranja de 70% a 89%, rojo menos de 70%. Volumen de llamadas: total de llamadas del periodo; verde 1,000 o más, naranja de 900 a 999, rojo menos de 900. Número de seguimientos: promedio de seguimientos (mensajes o llamadas en días distintos) por lead evaluado en el tablero Seguimiento en la primera semana; verde 5 o más, naranja 4 (hasta 4.9), rojo menos de 4. Las metas y los umbrales de llamadas son mensuales: si el periodo no es un mes completo se ajustan proporcionalmente a los días elegidos.</p>
+      <div class="semaforo-grid" id="semaforoGrid"></div>
+    </div>
+    <div class="resumen-grid">
+      <div class="panel" id="atenderPanel">
+        <div class="panel-head">
+          <div class="panel-icon" id="iconAtender"></div>
+          <div class="panel-title"><h2>Para atender</h2><p class="panel-sub">Lo que pide acción en este periodo</p></div>
+        </div>
+        <div class="atender-lista" id="atenderLista"></div>
+      </div>
+      <div class="panel" id="embudoPeriodoPanel">
+        <div class="embudo-periodo-head">
+          <div class="panel-head" style="margin-bottom:0">
+            <div class="panel-icon" id="iconEmbudoPeriodo"></div>
+            <div class="panel-title"><h2 id="embudoPeriodoTitulo">Embudo del periodo</h2><p class="panel-sub" id="embudoPeriodoSub"></p></div>
+          </div>
+          <button type="button" class="ver-detalle" id="embudoVerDetalle">Ver detalle →</button>
+        </div>
+        <div id="embudoPeriodoBars"></div>
+      </div>
+    </div>
+    <div class="panel" id="resumenConversionPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconResumenConv"></div>
+        <div class="panel-title"><h2>Conversión dentro del embudo</h2><p class="panel-sub">Mide la conversión en etapas clave del embudo.</p></div>
+      </div>
+      <p class="help">Recibidos = leads creados en el periodo, en el embudo donde están hoy (en Push Licenciaturas son bases para difusión, no leads que llegaron solos). Contacto efectivo = llegó a PROSPECTO HOT o más adelante. Visita agendada = llegó a CITAS HOT o más adelante. Proceso de inscripción = llegó a DOCUMENTOS HOT o más adelante (evaluación y cierre). Inscritos = INSCRITO. Cada columna incluye a los que ya avanzaron más. Perdidos = perdidos después de haber tenido contacto efectivo.</p>
+      <div id="resumenConvStats"></div>
+      <div id="resumenConvTable"></div>
+    </div>
+    </section>
+    <section class="tabpanel" role="tabpanel" id="tab-leads" aria-labelledby="tabBtn-leads" hidden>
     <div class="panel">
       <div class="panel-head">
         <div class="panel-icon" id="iconLeadsPeriodo"></div>
@@ -568,6 +671,7 @@
       <div id="respTimesStats"></div>
       <div id="respTimesComparativa"></div>
       <div id="respTimesTable"></div>
+      <div id="respTimesAsesorTable"></div>
       <div id="respTimesFueraMeta"></div>
       <div class="help" id="respTimesNota" style="margin-top:10px;"></div>
       <pre id="rawJsonRespTimes" style="display:none !important;"></pre>
@@ -591,14 +695,15 @@
     <div class="panel" id="semanaPanel">
       <div class="panel-head">
         <div class="panel-icon" id="iconSemana"></div>
-        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Leads creados en el periodo · días en que se les volvió a escribir o llamar en sus primeros 7 días</p></div>
+        <div class="panel-title"><h2>Seguimiento en la primera semana</h2><p class="panel-sub">Todos los leads entrantes que se queden en la parte alta del embudo, requieren 5 toques en máximo 10 días. Eso ayuda a calificar y descalificar de forma efectiva.</p></div>
       </div>
-      <p class="help">Cuenta cuántos días distintos se le volvió a escribir o llamar a cada lead en sus primeros 7 días. Un seguimiento es un día, distinto al del primer contacto, en que una persona (no un robot) le mandó mensaje o le llamó; varios el mismo día cuentan como uno. Solo se evalúa a los leads que ya cumplieron sus 7 días y que no se inscribieron ni se perdieron en ellos; por eso «Leads evaluados» es menor que los leads del periodo (los más recientes todavía no cumplen la semana). Audita Embudo general y Pull Licenciaturas y respeta los filtros de arriba.</p>
+      <p class="help"><b style="color:var(--ink-soft)">Objetivo: 5 seguimientos en máximo 10 días</b><br>Solo aplica a los leads que se quedan en la parte alta del embudo: los que hoy están en PROSPECTO HOT o PROSPECTO FRÍO (donde empieza el asesor; antes atiende la IA) y los que se perdieron habiendo pasado por ahí sin llegar a CITAS HOT o más adelante. Las llamadas que el asesor anota en una nota también cuentan como seguimiento. Cuenta cuántos días distintos se le volvió a escribir o llamar a cada lead en sus primeros 10 días. Un seguimiento es un día, distinto al del primer contacto, en que una persona (no un robot) le mandó mensaje o le llamó; varios el mismo día cuentan como uno. Solo se evalúa a los que ya cumplieron sus 10 días y no se perdieron en ellos; por eso «Leads evaluados» es menor que los leads del periodo. Audita Embudo general y Pull Licenciaturas y respeta los filtros de arriba.</p>
       <div id="semanaStats"></div>
       <div class="semana-grid" id="semanaGrid" hidden>
-        <div><h3>Seguimientos en los primeros 7 días</h3><div id="semanaBars"></div></div>
+        <div><h3>Seguimientos en los primeros 10 días</h3><div id="semanaBars"></div></div>
         <div><h3>Cómo leerlo</h3><div class="semana-leer" id="semanaLeer"></div></div>
       </div>
+      <div id="semanaAsesorTabla"></div>
       <div id="semanaTabla"></div>
       <pre id="rawJsonSemana" style="display:none !important;"></pre>
     </div>
@@ -617,11 +722,21 @@
         <div class="panel-icon" id="iconLlamadas"></div>
         <h2>Volumen de llamadas por asesor</h2>
       </div>
-      <p class="help">Se activa con la integración de llamadas (Twilio), que es un servicio adicional. Sin ella, aquí sale en cero.</p>
+      <p class="help">Gestalt no tiene la integración de llamadas (Twilio), así que aquí se cuentan las llamadas que los asesores anotan en notas de Kommo: cada nota de una persona (no de Marta ni de automatizaciones) que hable de una llamada cuenta como una llamada saliente. Palabras que cuentan: llamada, llamé, buzón, «da tono», «no contesta», «cuelga», «marqué». Contacto efectivo = la nota dice que hubo plática (efectiva, me contesta, toma la llamada, me comenta…) y no dice buzón, «no contesta» o «da tono». Para que salga exacto, conviene anotar «Llamada efectiva: acuerdo» o «Buzón». Llamadas por lead: promedio de llamadas que recibe cada lead al que se llamó.</p>
       <div id="callsStats"></div>
       <div id="callsTableCreador"></div>
       <div class="help" id="callsNota" style="margin-top:10px;"></div>
       <pre id="rawJsonCalls" style="display:none !important;"></pre>
+    </div>
+    <div class="panel" id="descPanel">
+      <div class="panel-head">
+        <div class="panel-icon" id="iconDesc"></div>
+        <div class="panel-title"><h2>Descalificados por no responder</h2><p class="panel-sub">¿Se les dieron sus toques antes de darlos por perdidos? Objetivo: 5 seguimientos.</p></div>
+      </div>
+      <p class="help">Leads de Embudo general y Pull que se descalificaron en el rango de fechas (por fecha de descalificación) con alguno de estos motivos: «Descalificado: No respondió» y «Contesta y cuelga». Seguimientos = días distintos, después del primer contacto, en que una persona (no un robot) le mandó mensaje, le llamó o anotó una llamada en una nota, entre que se creó el lead y que se descalificó. Abre los de menos seguimientos para revisarlos.</p>
+      <div id="descStats"><div class="empty">Genera el reporte para ver este tablero.</div></div>
+      <div id="descAsesor"></div>
+      <div id="descTabla"></div>
     </div>
     </section>
     <section class="tabpanel" role="tabpanel" id="tab-oportunidades" aria-labelledby="tabBtn-oportunidades" hidden>
@@ -795,7 +910,7 @@ paintIcon('iconLeadsCalifLista', 'users', 'var(--c-positive)');
 paintIcon('iconExportar', 'download', 'var(--ink)');
 
 /* ============================== DATOS (sin cambios de lógica) ============================== */
-const WEBHOOK_URL = "https://digital-crew-n8n.xrzfaj.easypanel.host/webhook/GERENTE-VENTAS-GESTALT-VERACRUZ-V3";
+const WEBHOOK_URL = "https://digital-crew-n8n.xrzfaj.easypanel.host/webhook/GERENTE-VENTAS-GESTALT-VERACRUZ-V4";
 const KOMMO_SUBDOMAIN = "direccionveracruz";
 function kommoLeadUrl(leadId) { return `https://${KOMMO_SUBDOMAIN}.kommo.com/leads/detail/${leadId}`; }
 function leadLinkHtml(leadId, texto) {
@@ -858,11 +973,17 @@ const els = {
   protocoloStats: document.getElementById('protocoloStats'),
   protocoloTable: document.getElementById('protocoloTable'),
   protocoloEvaluados: document.getElementById('protocoloEvaluados'),
+  semaforoGrid: document.getElementById('semaforoGrid'),
+  atenderLista: document.getElementById('atenderLista'),
+  embudoPeriodoTitulo: document.getElementById('embudoPeriodoTitulo'),
+  embudoPeriodoSub: document.getElementById('embudoPeriodoSub'),
+  embudoPeriodoBars: document.getElementById('embudoPeriodoBars'),
   semanaStats: document.getElementById('semanaStats'),
   semanaGrid: document.getElementById('semanaGrid'),
   semanaBars: document.getElementById('semanaBars'),
   semanaLeer: document.getElementById('semanaLeer'),
   semanaTabla: document.getElementById('semanaTabla'),
+  semanaAsesorTabla: document.getElementById('semanaAsesorTabla'),
   rawJsonSemana: document.getElementById('rawJsonSemana'),
   protocoloNota: document.getElementById('protocoloNota'),
   cotizacionStats: document.getElementById('cotizacionStats'),
@@ -871,6 +992,7 @@ const els = {
   respTimesComparativa: document.getElementById('respTimesComparativa'),
   respTimesTable: document.getElementById('respTimesTable'),
   respTimesFueraMeta: document.getElementById('respTimesFueraMeta'),
+  respTimesAsesorTable: document.getElementById('respTimesAsesorTable'),
   respTimesNota: document.getElementById('respTimesNota'),
   rawJsonRespTimes: document.getElementById('rawJsonRespTimes'),
 };
@@ -1102,6 +1224,7 @@ els.btnGenerar.addEventListener('click', async () => {
   abrirFiltros(false);
   setStatus('Generando reporte de desempeño, cross-tab de calificados, llamadas y tiempos de respuesta…', 'pending');
   els.resultsRow.style.display = 'none';
+  resumenReiniciar(els.dateFrom.value, els.dateTo.value);
 
   try {
     const perfBody = {
@@ -1132,6 +1255,7 @@ els.btnGenerar.addEventListener('click', async () => {
 
     const perfPayload = extractPayload(perfData, 'por_embudo');
     renderResultados(perfPayload);
+    resumenDato('perf', perfPayload);
     els.rawJson.textContent = JSON.stringify(perfData, null, 2);
 
     const crossPayload = extractPayload(crossData, 'totales');
@@ -1140,10 +1264,12 @@ els.btnGenerar.addEventListener('click', async () => {
 
     const callsPayload = extractPayload(callsData, 'por_creador');
     renderLlamadas(callsPayload);
+    resumenDato('calls', callsPayload);
     els.rawJsonCalls.textContent = JSON.stringify(callsData, null, 2);
 
     const respTimesPayload = extractPayload(respTimesData, 'por_embudo');
     renderTiemposRespuesta(respTimesPayload);
+    resumenDato('resp', respTimesPayload);
     els.rawJsonRespTimes.textContent = JSON.stringify(respTimesData, null, 2);
 
     // El reporte se muestra ya con el primer lote; los tableros restantes se van llenando solos
@@ -1160,6 +1286,7 @@ els.btnGenerar.addEventListener('click', async () => {
       cargarLeadsVivos(filtrosSemestre),
       cargarSeguimientoSemanal(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarIA(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
+      cargarDescalificados(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarComparativaTiempos(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarComparativaParcial(filtrosSemestre, els.dateFrom.value, els.dateTo.value),
       cargarVentasSemestre(filtrosSemestre),
@@ -1194,8 +1321,11 @@ async function cargarGanados(filtros, desde, hasta) {
       type: 'leads', view: 'performance', date_from: desde, date_to: hasta, filter_by: 'closed_at',
       pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds,
     });
-    renderGanados(extractPayload(data, 'por_embudo'));
+    const payloadG = extractPayload(data, 'por_embudo');
+    renderGanados(payloadG);
+    resumenDato('ganados', payloadG);
   } catch (err) {
+    resumenDato('ganados', { error: true });
     els.ganadosTable.innerHTML = '<div class="empty">No se pudo cargar ganados: ' + err.message + '</div>';
     console.error(err);
   }
@@ -1214,8 +1344,11 @@ async function cargarLeadsCampanas(filtros, desde, hasta) {
       type: 'leads', view: 'performance', date_from: desde, date_to: hasta, filter_by: filterBy,
       pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds, source_ids: FUENTES_CAMPANA,
     });
-    renderLeadsPorPeriodo(extractPayload(data, 'por_embudo'));
+    const payloadLc = extractPayload(data, 'por_embudo');
+    renderLeadsPorPeriodo(payloadLc);
+    resumenDato('leadsCamp', payloadLc);
   } catch (err) {
+    resumenDato('leadsCamp', { error: true });
     els.leadsPorAsesorTable.innerHTML = '<div class="empty">No se pudo cargar: ' + err.message + '</div>';
     els.leadsPorEmbudoTable.innerHTML = '';
     console.error(err);
@@ -1251,7 +1384,8 @@ async function cargarLeadsVivos(filtros) {
       type: 'leads', view: 'live_leads',
       pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds,
     });
-    renderLeadsVivos(extractPayload(data, 'por_embudo'));
+    const payloadV = extractPayload(data, 'por_embudo');
+    renderLeadsVivos(payloadV);
     els.rawJsonLeadsVivos.textContent = JSON.stringify(data, null, 2);
   } catch (err) {
     els.leadsVivosTable.innerHTML = '<div class="empty">No se pudo cargar leads vivos: ' + err.message + '</div>';
@@ -1372,7 +1506,7 @@ function renderResultados(payload) {
   const rows = embudos.map(e => {
     return `
     <tr>
-      <td>${e.embudo}</td>
+      <td>${nomEmbudo(e.embudo)}</td>
       <td class="num"><span class="numval">${e.total}</span></td>
       <td class="num"><span class="numval">${e.efectivo}</span><span class="pct">${pct(e.efectivo, e.total)}</span></td>
       <td class="num"><span class="numval">${e.calificado}</span><span class="pct">${pct(e.calificado, e.total)}</span></td>
@@ -1531,7 +1665,7 @@ function renderCrosstab(payload) {
     statCard('dollar', 'var(--ink-soft)', 'Monto calificados', '$' + payload.totales.monto_calificado.toLocaleString('es-MX')) +
     '</div>';
 
-  const rows = embudos.map(e => `<tr><td>${e.embudo}</td><td class="num">${e.leads_calificados}</td><td class="num">$${e.monto_calificado.toLocaleString('es-MX')}</td></tr>`).join('');
+  const rows = embudos.map(e => `<tr><td>${nomEmbudo(e.embudo)}</td><td class="num">${e.leads_calificados}</td><td class="num">$${e.monto_calificado.toLocaleString('es-MX')}</td></tr>`).join('');
   els.crosstabTable.innerHTML = `
     <div class="table-scroll">
     <table>
@@ -1570,7 +1704,7 @@ function renderGanados(payload) {
     const ticket = e.ganado ? (e.monto_ganado / e.ganado) : 0;
     return `
     <tr>
-      <td>${e.embudo}</td>
+      <td>${nomEmbudo(e.embudo)}</td>
       <td class="num"><span class="numval">${e.ganado}</span></td>
       <td class="num"><span class="numval">$${e.monto_ganado.toLocaleString('es-MX', {maximumFractionDigits:0})}</span></td>
       <td class="num"><span class="numval">$${ticket.toLocaleString('es-MX', {maximumFractionDigits:0})}</span></td>
@@ -1957,6 +2091,8 @@ function renderLeadsEntrantesSemestre(datos) {
   renderBarChartMensual(els.leadsEntrantesSemestreChart, datos, { valor: d => d.leads, color: 'var(--c-neutral)', fmtValor: v => v.toLocaleString('es-MX') });
 }
 
+const NOMBRES_EMBUDO = {"embudo_general":"Embudo general","pull_licenciaturas":"Pull Licenciaturas","push_licenciaturas":"Push Licenciaturas"};   // GESTALT
+function nomEmbudo(k) { return NOMBRES_EMBUDO[k] || k; }
 function nombreAgente(id) {
   const found = agentsCatalog.find(a => String(a.id) === String(id));
   return found ? found.name : (Number(id) === 0 ? 'Sin asesor asignado' : `Usuario ${id}`);   // responsable 0 = lead que nadie ha tomado
@@ -1987,12 +2123,11 @@ function tablaAgentes(agentes) {
       <td class="num">${a.efectivas || 0}</td>
       <td class="num">${a.entrantes}</td>
       <td class="num">${a.total}</td>
-      <td class="num">${fmtDuracion(a.duracion_segundos)}</td>
     </tr>`).join('');
   return `
     <div class="table-scroll">
     <table>
-      <thead><tr><th>Asesor</th><th class="num">Salientes</th><th class="num">Efectivas</th><th class="num">Entrantes</th><th class="num">Total</th><th class="num">Duración</th></tr></thead>
+      <thead><tr><th>Asesor</th><th class="num">Salientes</th><th class="num">Efectivas</th><th class="num">Entrantes</th><th class="num">Total</th></tr></thead>
       <tbody>${rows}
         <tr class="totales">
           <td>Total</td>
@@ -2000,7 +2135,6 @@ function tablaAgentes(agentes) {
           <td class="num">${totales.efectivas}</td>
           <td class="num">${totales.entrantes}</td>
           <td class="num">${totales.total}</td>
-          <td class="num">${fmtDuracion(totales.duracion_segundos)}</td>
         </tr>
       </tbody>
     </table>
@@ -2022,13 +2156,12 @@ function renderLlamadas(payload) {
 
   els.callsStats.innerHTML = '<div class="stats-row">' +
     statCard('users', 'var(--ink-soft)', 'Asesores', agentes.length, 'Activos en el periodo') +
-    statCard('arrowUpRight', 'var(--ink-soft)', 'Salientes', totales.salientes) +
+    statCard('phone', 'var(--ink-soft)', 'Llamadas por lead', payload.llamadas_por_lead == null ? '—' : payload.llamadas_por_lead.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), payload.llamadas_por_lead == null ? 'Sin llamadas a leads' : payload.salientes_a_leads.toLocaleString('es-MX') + ' salientes a ' + payload.leads_llamados.toLocaleString('es-MX') + ' leads distintos') +
     statCard('checkCircle', 'var(--c-positive)', 'Contacto efectivo', pctEfectivo + '%', totales.efectivas + ' de ' + totales.salientes + ' salientes contestadas') +
     (METAS_LLAMADAS_MENSUAL ? statCard('target', 'var(--c-positive)', 'Meta de llamadas', pctMetaLlamadas + '%', totales.total + ' de ' + METAS_LLAMADAS_MENSUAL + ' llamadas/mes') : statCard('target', 'var(--c-positive)', 'Meta de llamadas', '–', 'por definir')) +
+    statCard('arrowUpRight', 'var(--ink-soft)', 'Salientes', totales.salientes) +
     statCard('arrowDownLeft', 'var(--ink-soft)', 'Entrantes', totales.entrantes) +
-    statCard('phone', 'var(--ink-soft)', 'Total llamadas', totales.total) +
-    statCard('clock', 'var(--ink-soft)', 'Tiempo total', fmtDuracion(totales.duracion_segundos)) +
-    statCard('phone', 'var(--c-positive)', 'Prom. por llamada efectiva', promLlamadaEfectiva == null ? '—' : fmtMinSeg(promLlamadaEfectiva), totales.efectivas + ' llamadas conectadas (más de 15 s)') +
+    statCard('clock', 'var(--ink-soft)', 'Anotadas en notas', (payload.llamadas_por_nota || 0).toLocaleString('es-MX'), (payload.efectivas_por_nota || 0) + ' dicen que hubo contacto') +
     '</div>';
 
   els.callsTableCreador.innerHTML = tablaAgentes(agentes);
@@ -2342,6 +2475,7 @@ const SEMANA_COLUMNAS = {
 async function cargarSeguimientoSemanal(filtros, desde, hasta) {
   els.semanaStats.innerHTML = '';
   els.semanaGrid.hidden = true;
+  els.semanaAsesorTabla.innerHTML = '';
   els.semanaTabla.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>';
   try {
     const data = await callWebhook({
@@ -2349,9 +2483,12 @@ async function cargarSeguimientoSemanal(filtros, desde, hasta) {
       pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds,
     });
     els.rawJsonSemana.textContent = JSON.stringify(data, null, 2);
-    renderSeguimientoSemanal(extractPayload(data, 'resumen'));
+    const payloadSem = extractPayload(data, 'resumen');
+    renderSeguimientoSemanal(payloadSem);
+    resumenDato('semana', payloadSem);
   } catch (err) {
-    els.semanaTabla.innerHTML = '<div class="empty">No se pudo cargar el seguimiento de los primeros 7 días: ' + escHtml(err.message) + '</div>';
+    resumenDato('semana', { error: true });
+    els.semanaTabla.innerHTML = '<div class="empty">No se pudo cargar el seguimiento de los primeros 10 días: ' + escHtml(err.message) + '</div>';
     console.error(err);
   }
 }
@@ -2362,13 +2499,14 @@ function renderSeguimientoSemanal(payload) {
   const r = payload.resumen;
   const pctDe = n => r.evaluados ? fmtPct1((n / r.evaluados) * 100) + '% de los evaluados' : '—';
   els.semanaStats.innerHTML = '<div class="stats-row cuatro">' +
-    pastillaTiempos('Leads evaluados', r.evaluados, '<span>' + r.fuera_evaluacion + ' fuera: aún no cumplen 7 días o ya cerraron</span>') +
+    pastillaTiempos('Leads evaluados', r.evaluados, '<span>' + r.fuera_evaluacion + ' fuera: no se quedaron en la parte alta, aún no cumplen ' + 10 + ' días o ya cerraron</span>') +
     pastillaTiempos('Menos de 5 seguimientos', r.menos_de_5, '<span>' + pctDe(r.menos_de_5) + '</span>') +
     pastillaTiempos('Menos de 3 seguimientos', r.menos_de_3, '<span>' + pctDe(r.menos_de_3) + '</span>') +
     pastillaTiempos('Sin seguimiento', r.sin_seguimiento, '<span>' + pctDe(r.sin_seguimiento) + '</span>') +
     '</div>';
   if (!r.creados) {
     els.semanaGrid.hidden = true;
+    els.semanaAsesorTabla.innerHTML = '';
     els.semanaTabla.innerHTML = '<div class="empty">Sin leads creados en este periodo con estos filtros.</div>';
     return;
   }
@@ -2377,10 +2515,90 @@ function renderSeguimientoSemanal(payload) {
     '<div class="sem-bar' + (d.seguimientos === 0 ? ' cero' : '') + '"><span>' + d.etiqueta + (d.etiqueta === '1' ? ' seguimiento' : ' seguimientos') + '</span>' +
     '<div class="track"><div class="fill" style="width:' + (d.leads ? Math.max(1.5, (d.leads / max) * 100) : 0) + '%"></div></div><span class="n">' + d.leads + '</span></div>').join('');
   els.semanaLeer.innerHTML =
-    '<p>Un lead con <b>0 seguimientos</b> recibió el primer mensaje y nadie le volvió a escribir ni llamar en sus primeros 7 días.</p>' +
-    '<p>Fuera de la evaluación: ' + r.aun_no_cumplen_semana + ' leads aún no cumplen sus 7 días; ' + r.cerrados_en_semana + ' se inscribieron o perdieron dentro de sus primeros 7 días.</p>';
+    '<p>Un lead con <b>0 seguimientos</b> recibió el primer mensaje y nadie le volvió a escribir ni llamar en sus primeros 10 días.</p>' +
+    '<p>Fuera de la evaluación: ' + r.fuera_parte_alta + ' leads no se quedaron en la parte alta (avanzaron a CITAS HOT o más, se inscribieron o siguen con la IA); ' + r.aun_no_cumplen_semana + ' aún no cumplen sus 10 días; ' + r.cerrados_en_semana + ' se perdieron dentro de sus primeros 10 días.</p>';
   els.semanaGrid.hidden = false;
+  semanaAsesorOrden = { col: 'evaluados', dir: 'desc' };
+  renderSemanaAsesor();
   renderSemanaTabla();
+}
+
+/* ---- Desglose "Por asesor" del tablero Seguimiento en la primera semana ---- */
+// Asesor = responsable actual del lead evaluado. Se calcula en la página con la misma lista de leads evaluados.
+let semanaAsesorData = [];
+let semanaAsesorOrden = { col: 'evaluados', dir: 'desc' };
+const SEMANA_ASESOR_COLUMNAS = {
+  asesor:    { titulo: 'Asesor',                  valor: r => r.nombre.toLowerCase() },
+  evaluados: { titulo: 'Leads evaluados',         valor: r => r.evaluados, num: true },
+  sin:       { titulo: 'Sin seguimiento',         valor: r => r.sin, num: true },
+  m3:        { titulo: 'Menos de 3',              valor: r => r.m3, num: true },
+  m5:        { titulo: 'Menos de 5',              valor: r => r.m5, num: true },
+  prom:      { titulo: 'Promedio de seguimientos', valor: r => r.prom, num: true },
+};
+function renderSemanaAsesor() {
+  const cont = els.semanaAsesorTabla;
+  const leads = (semanaPayload && semanaPayload.leads) || [];
+  if (!leads.length) { cont.innerHTML = ''; semanaAsesorData = []; return; }
+  const porAs = {};
+  leads.forEach(l => {
+    const id = l.responsible_user_id || 0;
+    const a = porAs[id] || (porAs[id] = { nombre: id ? nombreAgente(id) : 'Sin asignar', evaluados: 0, sin: 0, m3: 0, m5: 0, suma: 0 });
+    a.evaluados++; a.suma += l.seguimientos;
+    if (l.seguimientos === 0) a.sin++;
+    if (l.seguimientos < 3) a.m3++;
+    if (l.seguimientos < 5) a.m5++;
+  });
+  semanaAsesorData = Object.values(porAs).map(a => ({ ...a, prom: a.evaluados ? Math.round((a.suma / a.evaluados) * 10) / 10 : null }));
+  renderSemanaAsesorTabla();
+}
+function renderSemanaAsesorTabla() {
+  const cont = els.semanaAsesorTabla;
+  if (!semanaAsesorData.length) { cont.innerHTML = ''; return; }
+  const { col, dir } = semanaAsesorOrden;
+  const f = dir === 'asc' ? 1 : -1;
+  const valor = SEMANA_ASESOR_COLUMNAS[col].valor;
+  const filas = [...semanaAsesorData].sort((a, b) => {
+    const x = valor(a), y = valor(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = x < y ? -1 : x > y ? 1 : 0;
+    return c !== 0 ? c * f : a.nombre.localeCompare(b.nombre, 'es');
+  });
+  const th = k => {
+    const c = SEMANA_ASESOR_COLUMNAS[k], activa = col === k;
+    const flecha = activa ? (dir === 'asc' ? '▲' : '▼') : '↕';
+    const aria = activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    return `<th class="sortable${activa ? ' activa' : ''}${c.num ? ' num' : ''}" data-col="${k}" aria-sort="${aria}" tabindex="0" title="Clic o Enter para ordenar">${c.titulo}<span class="sort-ind">${flecha}</span></th>`;
+  };
+  const celda = (n, ev) => `<td class="num"><span class="numval">${n}</span><span class="pct">${fmtPct1((n / ev) * 100)}%</span></td>`;
+  const rows = filas.map(r => `
+    <tr>
+      <td><span class="person-cell">${avatarHtml(r.nombre)}${r.nombre}</span></td>
+      <td class="num">${r.evaluados}</td>
+      ${celda(r.sin, r.evaluados)}
+      ${celda(r.m3, r.evaluados)}
+      ${celda(r.m5, r.evaluados)}
+      <td class="num">${r.prom == null ? '—' : r.prom.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
+    </tr>`).join('');
+  cont.innerHTML = `
+    <h3 style="font-family:var(--display); font-size:13px; color:var(--ink-soft); font-weight:600; margin:4px 0 8px; letter-spacing:-.005em;">Por asesor</h3>
+    <div class="table-scroll" style="margin-bottom:22px;">
+    <table>
+      <thead><tr>${Object.keys(SEMANA_ASESOR_COLUMNAS).map(th).join('')}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>`;
+  cont.querySelectorAll('th.sortable').forEach(h => {
+    const ordenar = conTeclado => {
+      const k = h.dataset.col;
+      semanaAsesorOrden = { col: k, dir: semanaAsesorOrden.col === k && semanaAsesorOrden.dir === 'asc' ? 'desc' : (semanaAsesorOrden.col === k ? 'asc' : (k === 'asesor' ? 'asc' : 'desc')) };
+      renderSemanaAsesorTabla();
+      if (conTeclado) { const nuevo = cont.querySelector('th[data-col="' + k + '"]'); if (nuevo) nuevo.focus(); }
+    };
+    h.addEventListener('click', () => ordenar(false));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenar(true); } });
+  });
 }
 
 function semanaListaActual() {
@@ -2702,9 +2920,70 @@ function renderTablaTiemposEmbudo() {
   });
 }
 
+/* ---- Tabla "Por asesor" del tablero de Tiempos de respuesta (columnas ordenables) ---- */
+// Asesor = responsable actual del lead entrante (el mismo "Responsable" del listado de leads fuera de meta).
+let respTimesAsesorData = [];
+let respTimesAsesorOrden = { col: 'entrantes', dir: 'desc' };
+const TIEMPOS_ASESOR_COLUMNAS = {
+  asesor:      { titulo: 'Asesor',                     valor: r => r.nombre.toLowerCase() },
+  entrantes:   { titulo: 'Entrantes',                  valor: r => r.entrantes, num: true },
+  contactados: { titulo: 'Contactados',                valor: r => r.contactados, num: true },
+  habil:       { titulo: 'Promedio (horario laboral)', valor: r => r.habil, num: true },
+  reloj:       { titulo: 'Promedio (reloj)',           valor: r => r.reloj, num: true },
+  ok5:         { titulo: 'En 5 min',                   valor: r => r.ok5, num: true },
+};
+function renderTablaTiemposAsesor() {
+  const cont = els.respTimesAsesorTable;
+  if (!respTimesAsesorData.length) { cont.innerHTML = ''; return; }
+  const { col, dir } = respTimesAsesorOrden;
+  const f = dir === 'asc' ? 1 : -1;
+  const valor = TIEMPOS_ASESOR_COLUMNAS[col].valor;
+  const filas = [...respTimesAsesorData].sort((a, b) => {
+    const x = valor(a), y = valor(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    const c = x < y ? -1 : x > y ? 1 : 0;
+    return c !== 0 ? c * f : a.nombre.localeCompare(b.nombre, 'es');
+  });
+  const th = k => {
+    const c = TIEMPOS_ASESOR_COLUMNAS[k], activa = col === k;
+    const flecha = activa ? (dir === 'asc' ? '▲' : '▼') : '↕';
+    const aria = activa ? (dir === 'asc' ? 'ascending' : 'descending') : 'none';
+    return `<th class="sortable${activa ? ' activa' : ''}${c.num ? ' num' : ''}" data-col="${k}" aria-sort="${aria}" tabindex="0" title="Clic o Enter para ordenar">${c.titulo}<span class="sort-ind">${flecha}</span></th>`;
+  };
+  const rows = filas.map(r => `
+    <tr>
+      <td><span class="person-cell">${avatarHtml(r.nombre)}${r.nombre}</span></td>
+      <td class="num">${r.entrantes}</td>
+      <td class="num">${r.contactados}</td>
+      <td class="num">${fmtDuracionTabla(r.habil)}</td>
+      <td class="num">${fmtDuracionTabla(r.reloj)}</td>
+      <td class="num">${r.ok5 == null ? '—' : r.ok5.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'}</td>
+    </tr>`).join('');
+  cont.innerHTML = `
+    <h3 style="font-family:var(--display); font-size:13px; color:var(--ink-soft); font-weight:600; margin:22px 0 8px; letter-spacing:-.005em;">Por asesor</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr>${Object.keys(TIEMPOS_ASESOR_COLUMNAS).map(th).join('')}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>`;
+  cont.querySelectorAll('th.sortable').forEach(h => {
+    const ordenar = conTeclado => {
+      const k = h.dataset.col;
+      respTimesAsesorOrden = { col: k, dir: respTimesAsesorOrden.col === k && respTimesAsesorOrden.dir === 'asc' ? 'desc' : (respTimesAsesorOrden.col === k ? 'asc' : (k === 'asesor' ? 'asc' : 'desc')) };
+      renderTablaTiemposAsesor();
+      if (conTeclado) { const nuevo = cont.querySelector('th[data-col="' + k + '"]'); if (nuevo) nuevo.focus(); }
+    };
+    h.addEventListener('click', () => ordenar(false));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenar(true); } });
+  });
+}
+
 function renderTiemposRespuesta(payload) {
   const embudos = Object.values(payload.por_embudo || {});
-  if (!embudos.length) { respTimesActual = null; els.respTimesComparativa.innerHTML = ''; els.respTimesStats.innerHTML = ''; els.respTimesFueraMeta.innerHTML = ''; els.respTimesTable.innerHTML = '<div class="empty">Sin datos en este periodo.</div>'; return; }
+  if (!embudos.length) { respTimesActual = null; els.respTimesComparativa.innerHTML = ''; els.respTimesStats.innerHTML = ''; els.respTimesAsesorTable.innerHTML = ''; els.respTimesFueraMeta.innerHTML = ''; els.respTimesTable.innerHTML = '<div class="empty">Sin datos en este periodo.</div>'; return; }
 
   const totalEntrantes = embudos.reduce((s, e) => s + e.leads_entrantes, 0);
 
@@ -2726,6 +3005,16 @@ function renderTiemposRespuesta(payload) {
   }));
   respTimesEmbudoOrden = { col: 'entrantes', dir: 'desc' };
   renderTablaTiemposEmbudo();
+  respTimesAsesorData = Object.values(payload.por_asesor || {}).map(a => ({
+    nombre: a.asesor_id ? nombreAgente(a.asesor_id) : 'Sin asignar',
+    entrantes: a.leads_entrantes,
+    contactados: a.leads_con_respuesta,
+    habil: a.leads_con_respuesta ? a.promedio_segundos_habiles : null,
+    reloj: a.leads_con_respuesta ? a.promedio_segundos_real : null,
+    ok5: a.leads_entrantes ? Math.round(((a.leads_entrantes - (a.fuera_de_meta || 0)) / a.leads_entrantes) * 1000) / 10 : null,
+  }));
+  respTimesAsesorOrden = { col: 'entrantes', dir: 'desc' };
+  renderTablaTiemposAsesor();
   els.respTimesNota.textContent = payload.nota_metodologica || '';
   renderLeadsFueraDeMeta(payload, totalEntrantes);
 }
@@ -2865,6 +3154,314 @@ function mostrarVistaResultados() {
 }
 
 
+/* ============================== RESUMEN (semáforo + tableros de la pestaña inicial) ============================== */
+// Todo sale de los datos que ya cargan los tableros de las otras pestañas: aquí no se pide nada nuevo salvo el
+// periodo anterior de ventas (por fecha de cierre) para su variación.
+const RES = {};
+let resumenTimer = null;
+function resumenReiniciar(desde, hasta) {
+  Object.keys(RES).forEach(k => delete RES[k]);
+  RES.desde = desde; RES.hasta = hasta; RES.filterBy = filterBy; RES.calificadosMode = calificadosMode;
+  pintarResumen();
+}
+function resumenDato(clave, valor) {
+  RES[clave] = valor;
+  programarResumen();
+}
+function programarResumen() { clearTimeout(resumenTimer); resumenTimer = setTimeout(pintarResumen, 0); }
+
+// Meses "equivalentes" del rango: un mes calendario completo = 1; un rango parcial = fracción de los días de cada mes que toca.
+function mesesEquivalentes(desde, hasta) {
+  const [y1, m1, d1] = desde.split('-').map(Number), [y2, m2, d2] = hasta.split('-').map(Number);
+  let total = 0, y = y1, m = m1;
+  while (y < y2 || (y === y2 && m <= m2)) {
+    const dim = new Date(y, m, 0).getDate();
+    const ini = (y === y1 && m === m1) ? d1 : 1;
+    const fin = (y === y2 && m === m2) ? d2 : dim;
+    total += Math.max(0, fin - ini + 1) / dim;
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return total || 1;
+}
+
+const SEM_UMBRALES = {
+  leads:        { verde: 0.90, naranja: 0.70 },   // % de la meta del periodo
+  tiempo:       { verde: 15,   naranja: 30 },     // minutos (promedio en horario laboral); menos es mejor
+  llamadas:     { verde: 1000, naranja: 900 },    // llamadas por mes
+  seguimientos: { verde: 5,    naranja: 4 },      // seguimientos promedio por lead
+  atendidos5:   { verde: 90,   naranja: 70 },     // % de leads atendidos en los primeros 5 min (horario laboral)
+};
+function nivelMayor(v, verde, naranja) { return v >= verde ? 'verde' : (v >= naranja ? 'naranja' : 'rojo'); }
+function nivelMenor(v, verde, naranja) { return v <= verde ? 'verde' : (v <= naranja ? 'naranja' : 'rojo'); }
+const SEM_TEXTO = { verde: 'Verde', naranja: 'Naranja', rojo: 'Rojo', gris: 'Sin datos' };
+const SEM_ESTADO = { verde: 'Saludable', naranja: 'Alerta', rojo: 'Crítico', gris: 'Pendiente' };
+const SEM_ACCION = { verde: 'Sigue así', naranja: 'Investiga', rojo: 'Actúa ya', gris: 'Ver tablero' };
+const SEM_ICONO = {
+  verde: '<polyline points="20 6 9 17 4 12"/>',
+  naranja: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  rojo: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  gris: '<circle cx="12" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+};
+// Mini gráfica decorativa (alturas en %, barra resaltada) según el nivel, como en el diseño de referencia.
+const SEM_BARRAS = {
+  verde: { h: [38, 55, 100, 36, 62], on: 2 },
+  naranja: { h: [36, 72, 48, 100, 42], on: 2 },
+  rojo: { h: [16, 46, 66, 80, 34], on: 0 },
+  gris: { h: [30, 30, 30, 30, 30], on: -1 },
+};
+const nMx = v => Math.round(v).toLocaleString('es-MX');
+
+// "12–31 oct" si es el mismo mes; "28 oct – 5 nov" si cruza de mes.
+function rangoCortoSinAnio(desde, hasta) {
+  const [, m1, d1] = desde.split('-').map(Number), [, m2, d2] = hasta.split('-').map(Number);
+  if (desde === hasta) return d1 + ' ' + MESES_ABREV[m1 - 1];
+  return m1 === m2 ? d1 + '–' + d2 + ' ' + MESES_ABREV[m1 - 1] : d1 + ' ' + MESES_ABREV[m1 - 1] + ' – ' + d2 + ' ' + MESES_ABREV[m2 - 1];
+}
+function irATablero(tab, panelId) {
+  const btn = document.getElementById('tabBtn-' + tab);
+  if (btn) btn.click();
+  setTimeout(() => { const el = document.getElementById(panelId); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+}
+
+function semCard({ nombre, nivel, valor, detalle, regla, tab, panel }) {
+  const b = SEM_BARRAS[nivel];
+  return '<div class="sem-card ' + nivel + '">' +
+    '<div class="sem-top"><span class="sem-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + SEM_ICONO[nivel] + '</svg></span>' +
+    '<span class="sem-estado"><span class="sem-etiqueta">' + SEM_TEXTO[nivel] + '</span><span class="sem-palabra">' + SEM_ESTADO[nivel] + '</span></span></div>' +
+    '<div class="sem-nombre">' + nombre + '</div>' +
+    '<div class="sem-valor">' + valor + '</div>' +
+    '<div class="sem-bars" aria-hidden="true">' + b.h.map((h, i) => '<i' + (i === b.on ? ' class="on"' : '') + ' style="height:' + h + '%"></i>').join('') + '</div>' +
+    '<div class="sem-detalle">' + detalle + '</div>' +
+    '<div class="sem-regla">' + regla + '</div>' +
+    '<button type="button" class="sem-link" data-ir-tab="' + tab + '" data-ir-panel="' + panel + '">' + SEM_ACCION[nivel] + ' →</button></div>';
+}
+function semCargando(nombre, regla, tab, panel, errorMsg) {
+  return semCard({ nombre, nivel: 'gris', valor: '—', detalle: errorMsg || 'Cargando…', regla, tab, panel });
+}
+
+function pintarSemaforo() {
+  const m = mesesEquivalentes(RES.desde, RES.hasta);
+  const U = SEM_UMBRALES;
+  const tarjetas = [];
+
+  // 1) Leads recibidos (campañas) vs meta mensual por embudo, ajustada a los días del periodo
+  const reglaLeads = 'Verde: 90% de la meta o más · Naranja: 70% a menos de 90% · Rojo: menos de 70%';
+  const lc = RES.leadsCamp;
+  if (!lc) tarjetas.push(semCargando('Leads recibidos', reglaLeads, 'leads', 'tab-leads'));
+  else if (lc.error) tarjetas.push(semCargando('Leads recibidos', reglaLeads, 'leads', 'tab-leads', 'No se pudo cargar el tablero.'));
+  else {
+    const porEmbudo = lc.leads_por_embudo || {};
+    let leads = 0, metaMes = 0;
+    Object.entries(porEmbudo).forEach(([k, v]) => { if (METAS_MENSUALES[k]) { leads += v; metaMes += METAS_MENSUALES[k]; } });
+    if (META_SEDE_MENSUAL) { leads = Object.values(porEmbudo).reduce((s, v) => s + (v || 0), 0); metaMes = META_SEDE_MENSUAL; }   // GESTALT: meta por sede (formularios)
+    const meta = metaMes * m;
+    if (!meta) tarjetas.push(semCargando('Leads recibidos', reglaLeads, 'leads', 'tab-leads', 'Sin meta mensual de leads definida para esta sede.'));
+    else {
+      const ratio = leads / meta;
+      const pctMeta = Math.round(ratio * 1000) / 10;
+      tarjetas.push(semCard({
+        nombre: 'Leads recibidos', nivel: nivelMayor(Math.round(ratio * 1000) / 1000, U.leads.verde, U.leads.naranja),
+        valor: nMx(leads) + '<small>leads</small>',
+        detalle: pctMeta.toLocaleString('es-MX', { maximumFractionDigits: 1 }) + '% de la meta del periodo (' + nMx(meta) + ' leads' + (Math.abs(m - 1) > 0.01 ? ': ' + nMx(metaMes) + ' al mes ajustados a los días del periodo' : '') + ').',
+        regla: reglaLeads, tab: 'leads', panel: 'tab-leads',
+      }));
+    }
+  }
+
+  // 2) Tiempos de respuesta: promedio en horario laboral, en minutos
+  const reglaT = 'Verde: hasta 15 min · Naranja: 16 a 30 min · Rojo: 31 min o más';
+  if (!RES.resp) tarjetas.push(semCargando('Tiempos de respuesta', reglaT, 'ejecucion', 'respTimesPanel'));
+  else {
+    const r = resumenTiempos(RES.resp);
+    if (r.prom == null) tarjetas.push(semCargando('Tiempos de respuesta', reglaT, 'ejecucion', 'respTimesPanel', 'Sin leads contactados en este periodo.'));
+    else {
+      const min = Math.round(r.prom / 60);
+      tarjetas.push(semCard({
+        nombre: 'Tiempos de respuesta', nivel: nivelMenor(min, U.tiempo.verde, U.tiempo.naranja),
+        valor: nMx(min) + '<small>min</small>',
+        detalle: 'Promedio en horario laboral · ' + nMx(r.contactados) + ' de ' + nMx(r.entrantes) + ' leads entrantes contactados.',
+        regla: reglaT, tab: 'ejecucion', panel: 'respTimesPanel',
+      }));
+    }
+  }
+
+  // 2b) Leads atendidos en los primeros 5 minutos (porcentaje de los leads entrantes)
+  const reglaA = 'Verde: 90% o más · Naranja: 70% a 89% · Rojo: menos de 70%';
+  if (!RES.resp) tarjetas.push(semCargando('Leads atendidos en 5 min', reglaA, 'ejecucion', 'respTimesPanel'));
+  else {
+    const r = resumenTiempos(RES.resp);
+    if (r.pctOk == null || !r.entrantes) tarjetas.push(semCargando('Leads atendidos en 5 min', reglaA, 'ejecucion', 'respTimesPanel', 'Sin leads entrantes en este periodo.'));
+    else {
+      const ok = Math.round(r.pctOk * 10) / 10;
+      const atendidos = Math.round(r.entrantes * ok / 100);
+      tarjetas.push(semCard({
+        nombre: 'Leads atendidos en los primeros 5 minutos', nivel: nivelMayor(ok, U.atendidos5.verde, U.atendidos5.naranja),
+        valor: fmtPct1(ok) + '<small>%</small>',
+        detalle: nMx(atendidos) + ' de ' + nMx(r.entrantes) + ' leads entrantes recibieron su primera atención dentro de los primeros 5 minutos hábiles.',
+        regla: reglaA, tab: 'ejecucion', panel: 'respTimesPanel',
+      }));
+    }
+  }
+
+  // 3) Volumen de llamadas (total del periodo)
+  const reglaL = 'Verde: 1,000 llamadas o más · Naranja: 900 a 999 · Rojo: menos de 900 (por mes)';
+  if (!RES.calls) tarjetas.push(semCargando('Volumen de llamadas', reglaL, 'ejecucion', 'callsPanel'));
+  else {
+    const total = Object.values(RES.calls.por_creador || {}).reduce((s, a) => s + (a.total || 0), 0);
+    // GESTALT: sin meta de llamadas todavia -> tarjeta gris con el conteo (llamadas anotadas en notas por los asesores)
+    tarjetas.push(semCard({
+      nombre: 'Volumen de llamadas', nivel: 'gris',
+      valor: nMx(total) + '<small>llamadas</small>',
+      detalle: 'Llamadas que los asesores anotaron en notas de Kommo en el periodo. Sin meta definida todavía.',
+      regla: 'Meta de llamadas por definir con Gestalt', tab: 'ejecucion', panel: 'callsPanel',
+    }));
+  }
+
+  // 4) Número de seguimientos: promedio por lead evaluado (Seguimiento en la primera semana)
+  const ventana = (RES.semana && RES.semana.ventana_dias) || 10;
+  const reglaS = 'Verde: 5 seguimientos o más · Naranja: 4 · Rojo: 3 o menos (en los primeros ' + ventana + ' días del lead)';
+  const sm = RES.semana;
+  if (!sm) tarjetas.push(semCargando('Número de seguimientos', reglaS, 'ejecucion', 'semanaPanel'));
+  else if (sm.error) tarjetas.push(semCargando('Número de seguimientos', reglaS, 'ejecucion', 'semanaPanel', 'No se pudo cargar el tablero.'));
+  else {
+    const leads = sm.leads || [];
+    if (!leads.length) tarjetas.push(semCargando('Número de seguimientos', reglaS, 'ejecucion', 'semanaPanel', 'Sin leads evaluados en este periodo.'));
+    else {
+      const prom = Math.round((leads.reduce((s, l) => s + l.seguimientos, 0) / leads.length) * 10) / 10;
+      tarjetas.push(semCard({
+        nombre: 'Número de seguimientos', nivel: nivelMayor(prom, U.seguimientos.verde, U.seguimientos.naranja),
+        valor: prom.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '<small>por lead</small>',
+        detalle: 'Promedio sobre ' + nMx(leads.length) + ' leads evaluados en sus primeros ' + ventana + ' días (mensajes o llamadas en días distintos).',
+        regla: reglaS, tab: 'ejecucion', panel: 'semanaPanel',
+      }));
+    }
+  }
+  els.semaforoGrid.innerHTML = tarjetas.join('');
+}
+
+function sumaPerf(payload) {
+  const emb = Object.values((payload && payload.por_embudo) || {});
+  return emb.reduce((a, e) => ({
+    total: a.total + (e.total || 0), efectivo: a.efectivo + (e.efectivo || 0), cotizacion: a.cotizacion + (e.cotizacion || 0),
+    calificado: a.calificado + (e.calificado || 0), ganado: a.ganado + (e.ganado || 0), monto: a.monto + (e.monto_ganado || 0),
+  }), { total: 0, efectivo: 0, cotizacion: 0, calificado: 0, ganado: 0, monto: 0 });
+}
+function pintarParaAtender() {
+  const items = [];
+  const cargando = (titulo, tab, panel) => items.push({ nivel: 'gris', ico: '…', tit: titulo, sub: 'Cargando…', tab, panel });
+
+  // 1) Leads entrantes sin atención (meta de respuesta vencida y ningún mensaje/llamada de un asesor)
+  if (!RES.resp) cargando('Leads entrantes sin atención', 'ejecucion', 'respTimesPanel');
+  else {
+    const fuera = Array.isArray(RES.resp.leads_fuera_de_meta) ? RES.resp.leads_fuera_de_meta : [];
+    const sin = fuera.filter(l => l.estado === 'sin_atender').length;
+    items.push({
+      nivel: sin ? 'rojo' : 'verde', ico: sin ? '!' : '✓',
+      tit: sin ? nMx(sin) + (sin === 1 ? ' lead entrante sin atención' : ' leads entrantes sin atención') : 'Todos los leads entrantes tienen atención',
+      sub: sin ? 'Sin mensaje saliente de un asesor y con la meta de respuesta vencida' : 'Ningún lead entrante sigue sin respuesta con la meta vencida',
+      tab: 'ejecucion', panel: 'respTimesFueraMeta',
+    });
+    // 3) atendidos después de 5 min
+    const tarde = fuera.filter(l => l.estado === 'tarde').length;
+    const rt = resumenTiempos(RES.resp);
+    items.push({
+      nivel: tarde ? 'naranja' : 'verde', ico: tarde ? '!' : '✓',
+      tit: tarde ? nMx(tarde) + (tarde === 1 ? ' lead atendido después de 5 min' : ' leads atendidos después de 5 min') : 'Todos los leads se atendieron en 5 min',
+      sub: rt.prom == null ? '—' : 'Promedio en horario: ' + fmtDuracionTabla(rt.prom),
+      tab: 'ejecucion', panel: 'respTimesFueraMeta',
+    });
+  }
+  // 2) leads sin seguimiento en su primera semana (se coloca en 2.º lugar)
+  const sm = RES.semana;
+  let itemSemana;
+  if (!sm) itemSemana = { nivel: 'gris', ico: '…', tit: 'Leads sin seguimiento', sub: 'Cargando…', tab: 'ejecucion', panel: 'semanaPanel' };
+  else if (sm.error) itemSemana = { nivel: 'gris', ico: '…', tit: 'Leads sin seguimiento', sub: 'No se pudo cargar.', tab: 'ejecucion', panel: 'semanaPanel' };
+  else {
+    const r = sm.resumen || {};
+    const n = r.sin_seguimiento || 0, ev = r.evaluados || 0, vd = sm.ventana_dias || 10;
+    const p = ev ? (n / ev) * 100 : 0;
+    itemSemana = {
+      nivel: !n ? 'verde' : (p >= 25 ? 'rojo' : 'naranja'), ico: n ? '!' : '✓',
+      tit: n ? nMx(n) + (n === 1 ? ' lead sin seguimiento en sus primeros ' : ' leads sin seguimiento en sus primeros ') + vd + ' días' : 'Todos los leads tuvieron seguimiento',
+      sub: ev ? (n ? 'Recibieron el primer mensaje y nadie les volvió a escribir ni llamar en ' + vd + ' días (' + fmtPct1(p) + '% de ' + nMx(ev) + ' evaluados)' : nMx(ev) + ' leads evaluados con al menos un seguimiento') : 'Sin leads evaluados en este periodo',
+      tab: 'ejecucion', panel: 'semanaPanel',
+    };
+  }
+  // orden final: sin atención, sin seguimiento, atendidos tarde, ventas
+  const ordenado = [];
+  if (items.length >= 2) ordenado.push(items[0], itemSemana, items[1]); else ordenado.push(items[0], itemSemana);
+
+  // 4) ventas cerradas
+  const g = RES.ganados;
+  if (!g) ordenado.push({ nivel: 'gris', ico: '…', tit: 'Inscripciones del periodo', sub: 'Cargando…', tab: 'ventas', panel: 'tab-ventas' });
+  else if (g.error) ordenado.push({ nivel: 'gris', ico: '…', tit: 'Inscripciones del periodo', sub: 'No se pudo cargar.', tab: 'ventas', panel: 'tab-ventas' });
+  else {
+    const emb = Object.values(g.por_embudo || {});
+    const n = emb.reduce((x, e) => x + (e.ganado || 0), 0), monto = emb.reduce((x, e) => x + (e.monto_ganado || 0), 0);
+    ordenado.push({
+      nivel: n ? 'verde' : 'gris', ico: n ? '✓' : '–',
+      tit: nMx(n) + (n === 1 ? ' inscripción en el periodo' : ' inscripciones en el periodo'),
+      sub: n ? (monto ? '$' + nMx(monto) + ' · promedio $' + nMx(monto / n) : 'Monto sin capturar en Kommo') : 'Sin inscripciones en este periodo',
+      tab: 'ventas', panel: 'tab-ventas',
+    });
+  }
+  els.atenderLista.innerHTML = ordenado.map((it, i) =>
+    '<button type="button" class="atender-item ' + it.nivel + '" data-ir-tab="' + it.tab + '" data-ir-panel="' + it.panel + '">' +
+    '<span class="atender-ico" aria-hidden="true">' + it.ico + '</span>' +
+    '<span class="atender-txt"><span class="atender-tit">' + it.tit + '</span><span class="atender-sub" style="display:block">' + it.sub + '</span></span>' +
+    '<span class="atender-chev" aria-hidden="true">›</span></button>').join('');
+}
+
+function pintarEmbudoPeriodo() {
+  const rango = RES.desde ? (RES.desde === RES.hasta ? rangoCortoSinAnio(RES.desde, RES.hasta) : rangoCortoSinAnio(RES.desde, RES.desde).split(' ').join(' ') + ' – ' + rangoCortoSinAnio(RES.hasta, RES.hasta)) : '';
+  els.embudoPeriodoTitulo.innerHTML = 'Embudo del periodo <span style="font-weight:400;color:var(--ink-soft)">· ' + rango + '</span><span class="info-tip" title="Cada barra cuenta los leads que llegaron a esa etapa o más adelante. Es la misma cifra de la tabla Conversión dentro del embudo.">i</span>';
+  els.embudoPeriodoSub.textContent = RES.filterBy === 'created_at' ? 'Leads creados en el periodo · etapa más avanzada alcanzada' : 'Leads cerrados en el periodo · etapa más avanzada alcanzada';
+  if (!RES.perf) { els.embudoPeriodoBars.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>'; return; }
+  const t = sumaPerf(RES.perf);
+  if (!t.total) { els.embudoPeriodoBars.innerHTML = '<div class="empty">Sin leads en este periodo con estos filtros.</div>'; return; }
+  const filas = [
+    { cls: 'leads', nom: 'Leads', n: t.total, nota: 'todos los embudos' },
+    { cls: '', nom: 'Contacto efectivo', n: t.efectivo },
+    { cls: '', nom: 'Visita agendada', n: t.calificado },
+    { cls: '', nom: 'Proceso de inscripción', n: t.cotizacion },
+    { cls: 'ganado', nom: 'Inscritos', n: t.ganado },
+  ];
+  els.embudoPeriodoBars.innerHTML = filas.map(f => {
+    const w = Math.max(f.n ? 1.5 : 0, (f.n / t.total) * 100);
+    const pctTxt = f.nota ? f.nota : '<b>' + fmtPct1((f.n / t.total) * 100) + '%</b> del total';
+    return '<div class="fun-fila ' + f.cls + '"><span class="fun-nom">' + f.nom + '</span>' +
+      '<span class="fun-barra"><span class="fun-fill" style="width:calc(' + w + '% - 52px)"></span><span class="fun-n">' + nMx(f.n) + '</span></span>' +
+      '<span class="fun-pct">' + pctTxt + '</span></div>';
+  }).join('');
+}
+
+// Conversión dentro del embudo: es el mismo tablero de Ejecución comercial, se copia ya pintado para no repetir el cálculo.
+function pintarConversionResumen() {
+  const st = document.getElementById('resumenConvStats'), tb = document.getElementById('resumenConvTable');
+  if (!st || !tb) return;
+  if (!RES.perf) { st.innerHTML = ''; tb.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>'; return; }
+  st.innerHTML = els.resultsStats.innerHTML;
+  tb.innerHTML = els.resultsTable.innerHTML;
+}
+
+function pintarResumen() {
+  if (!els.semaforoGrid) return;
+  if (!RES.desde) { document.getElementById('resumenConvStats').innerHTML = ''; document.getElementById('resumenConvTable').innerHTML = ''; els.semaforoGrid.innerHTML = ''; els.atenderLista.innerHTML = ''; els.embudoPeriodoBars.innerHTML = ''; return; }
+  pintarSemaforo(); pintarParaAtender(); pintarEmbudoPeriodo(); pintarConversionResumen();
+}
+document.getElementById('tab-resumen').addEventListener('click', e => {
+  const b = e.target.closest('[data-ir-tab]');
+  if (b) irATablero(b.dataset.irTab, b.dataset.irPanel);
+});
+document.getElementById('embudoVerDetalle').addEventListener('click', () => irATablero('ejecucion', 'iconDesempeno'));
+paintIcon('iconSemaforo', 'target', 'var(--ink-soft)');
+paintIcon('iconAtender', 'zap', 'var(--ink-soft)');
+paintIcon('iconEmbudoPeriodo', 'barChart', 'var(--ink-soft)');
+paintIcon('iconResumenConv', 'layers', 'var(--ink-soft)');
+paintIcon('iconDesc', 'xCircle', 'var(--c-loss)');
+
+
+
 /* ============================== GESTALT: pestaña de la IA (vista advisors/ia del flujo v2 de la sede) ============================== */
 const WEBHOOK_IA = 'https://digital-crew-n8n.xrzfaj.easypanel.host/webhook/GERENTE-VENTAS-GESTALT-VERACRUZ';
 async function cargarIA(filtros, desde, hasta) {
@@ -2908,7 +3505,39 @@ async function cargarIA(filtros, desde, hasta) {
   }
 }
 
-/* ---- Pestañas del reporte (Leads / Ejecución comercial / Oportunidades / Tendencias) ---- */
+
+/* ============================== GESTALT: Descalificados por no responder (iteracion de Mariano, 27-nov) ============================== */
+async function cargarDescalificados(filtros, desde, hasta) {
+  const st = document.getElementById('descStats'), as = document.getElementById('descAsesor'), tb = document.getElementById('descTabla');
+  st.innerHTML = '<div class="empty loading"><span class="spinner" aria-hidden="true"></span>Cargando…</div>'; as.innerHTML = tb.innerHTML = '';
+  try {
+    const data = await callWebhook({ type: 'leads', view: 'disqualified_no_answer', date_from: desde, date_to: hasta,
+      pipeline_ids: filtros.pipelineIds, agent_ids: filtros.agentIds, tag_ids: filtros.tagIds });
+    const d = extractPayload(data, 'resumen');
+    const r = d.resumen || {}, obj = d.objetivo || 5, leads = d.leads || [];
+    const pct = (n) => r.sin_respuesta ? Math.round(n / r.sin_respuesta * 100) + '%' : '–';
+    st.innerHTML = '<div class="stats-row">' +
+      statCard('xCircle', 'var(--ink-soft)', 'Descalificados por no responder', String(r.sin_respuesta || 0), 'de ' + (r.descalificados_periodo || 0) + ' descalificados en el periodo') +
+      statCard('xCircle', 'var(--c-loss)', 'Con menos de ' + obj + ' seguimientos', String(r.menos_del_objetivo || 0), pct(r.menos_del_objetivo || 0) + ' de los descalificados por no responder') +
+      statCard('xCircle', 'var(--c-loss)', 'Sin ningún seguimiento', String(r.sin_seguimiento || 0), 'solo el primer contacto o ninguno') +
+      statCard('target', 'var(--ink-soft)', 'Promedio de seguimientos', r.promedio_seguimientos == null ? '–' : String(r.promedio_seguimientos), 'objetivo: ' + obj) + '</div>';
+    if (!leads.length) { tb.innerHTML = '<div class="empty">No hubo descalificados por no responder en este periodo con estos filtros.</div>'; return; }
+    const porA = {};
+    leads.forEach(l => { const k = l.responsible_user_id; const a = porA[k] = porA[k] || { n: 0, bajo: 0, suma: 0 }; a.n++; a.suma += l.seguimientos; if (l.seguimientos < obj) a.bajo++; });
+    as.innerHTML = '<h3 class="ia-sub">Por asesor</h3><div class="table-scroll" style="margin-bottom:18px;"><table><thead><tr><th>Asesor</th><th class="num">Descalificados por no responder</th><th class="num">Con menos de ' + obj + '</th><th class="num">Promedio de seguimientos</th></tr></thead><tbody>' +
+      Object.entries(porA).sort((x, y) => y[1].bajo - x[1].bajo || y[1].n - x[1].n).map(([k, a]) => '<tr><td>' + escHtml(nombreAgente(k)) + '</td><td class="num">' + a.n + '</td><td class="num">' + a.bajo + '</td><td class="num">' + (Math.round(a.suma / a.n * 10) / 10) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+    const color = (n) => n < 3 ? 'var(--c-loss)' : (n < obj ? '#b45309' : 'var(--c-positive)');
+    tb.innerHTML = '<h3 class="ia-sub">Leads (' + leads.length + ', primero los de menos seguimientos)</h3><div class="table-scroll"><table><thead><tr><th>Lead</th><th>Embudo</th><th>Motivo</th><th>Asesor</th><th>Descalificado</th><th class="num">Días vivo</th><th class="num">Seguimientos</th><th class="num">Llamadas en notas</th></tr></thead><tbody>' +
+      leads.slice(0, 150).map(l => '<tr><td><a href="' + kommoLeadUrl(l.lead_id) + '" target="_blank" rel="noopener">' + escHtml(l.nombre) + '</a></td><td>' + escHtml(l.embudo || '') + '</td><td>' + escHtml(l.motivo || '') + '</td><td>' + escHtml(nombreAgente(l.responsible_user_id)) + '</td><td>' + (l.descalificado_ts ? fmtFechaHoraMx(l.descalificado_ts) : '–') + '</td><td class="num">' + (l.dias_vivo == null ? '–' : l.dias_vivo) + '</td><td class="num"><b style="color:' + color(l.seguimientos) + '">' + l.seguimientos + '</b></td><td class="num">' + (l.llamadas_en_notas || 0) + '</td></tr>').join('') +
+      '</tbody></table></div>';
+  } catch (err) {
+    st.innerHTML = '<div class="empty">No se pudo cargar este tablero: ' + escHtml(err.message) + '</div>';
+    console.error(err);
+  }
+}
+
+/* ---- Pestañas del reporte (Resumen / Leads / Ejecución comercial / Oportunidades / Ventas / Comparativos) ---- */
 (function iniciarPestanas() {
   const barra = document.getElementById('tabsBar');
   const tabs = [...barra.querySelectorAll('[role="tab"]')];
